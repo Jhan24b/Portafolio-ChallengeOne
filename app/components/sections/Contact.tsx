@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+
 import { useLanguage } from "@/lib/LanguageContext";
 import { Mail, Send } from "lucide-react";
 
@@ -10,7 +10,7 @@ export default function Contact() {
     <section id="contact" className="py-20">
       <div className="max-w-4xl mx-auto px-4">
         <div className="glass rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden group flex flex-col items-center">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
+          <div className="absolute top-0 left-0 w-full h-1 bg-linear-to from-transparent via-primary to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
 
           <h2 className="text-4xl md:text-6xl font-black text-astronaut-800 dark:text-astronaut-100 mb-6 tracking-tighter uppercase leading-tight">
             {t("contact.title")}

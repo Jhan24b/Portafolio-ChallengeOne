@@ -23,7 +23,7 @@ export default function Header() {
             className="rounded-lg shadow-sm"
           />
           <span className="text-base sm:text-lg font-bold text-astronaut-950 dark:text-foreground hidden md:block whitespace-nowrap">
-            Anthony J. Torres
+            Anthony Torres
           </span>
           <span className="text-sm font-bold text-astronaut-950 dark:text-foreground hidden sm:block md:hidden whitespace-nowrap">
             Anthony T.

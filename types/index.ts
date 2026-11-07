@@ -72,3 +72,24 @@ export interface Grade {
   duration: string;
   img: string;
 }
+
+/* ── Formación académica ─────────────────────────────── */
+
+export type Localized = Record<LanguageType, string>;
+
+export interface AcademicDegree {
+  level: Localized;
+  field: Localized;
+  institution: string;
+  logo: string;
+  status: "conferred" | "inProgress";
+  year?: string;
+}
+
+export interface Credential {
+  title: Localized;
+  issuer: string;
+  year: string;
+  /** Enlace de verificación. Si se omite, se usa el de LinkedIn. */
+  url?: string;
+}
