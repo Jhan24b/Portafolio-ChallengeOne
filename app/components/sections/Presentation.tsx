@@ -62,17 +62,6 @@ export default function Presentation() {
                   Linkedin
                 </span>
               </Link>
-
-              <Link
-                href="https://drive.google.com/file/d/1iUK3s8E9MtCxCvRxYM6Kau5sjUr0/view?usp=sharing"
-                target="_blank"
-                className="flex items-center gap-2 px-5 py-2.5 glass rounded-full hover:bg-primary/10 transition-all hover:-translate-y-1 text-foreground font-bold text-sm"
-              >
-                <Download className="w-5 h-5 text-astronaut-800 dark:text-astronaut-200" />
-                <span className="text-astronaut-800 dark:text-astronaut-200">
-                  CV
-                </span>
-              </Link>
             </div>
           </div>
         </div>
