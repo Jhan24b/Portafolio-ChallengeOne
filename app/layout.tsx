@@ -46,7 +46,6 @@ export default function RootLayout({
         <ThemeProvider>
           <LanguageProvider>
             <ViewProvider>
-              <Stars />
               <div className="relative min-h-screen flex flex-col z-10">
                 <div className="flex flex-1 relative">
                   <Sidebar />
