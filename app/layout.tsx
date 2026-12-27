@@ -48,7 +48,6 @@ export default function RootLayout({
             <ViewProvider>
               <div className="relative min-h-screen flex flex-col z-10">
                 <div className="flex flex-1 relative">
-                  <Sidebar />
                   <main className="flex-1 min-h-[calc(100vh-76px)] transition-all duration-500 relative z-10">
                     {children}
                     <Footer />
