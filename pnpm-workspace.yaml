@@ -1,0 +1,6 @@
+# Este paquete ya trae su versión compilada: no necesita ejecutar su instalador.
+# pnpm 10 lee "ignoredBuiltDependencies"; pnpm 11 o superior, "allowBuilds".
+ignoredBuiltDependencies:
+  - unrs-resolver
+allowBuilds:
+  unrs-resolver: false

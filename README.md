@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio de Anthony J. Torres
 
-## Getting Started
+Next.js 16, React 19, Tailwind 4 y TypeScript. En español (`/es`) e inglés (`/en`).
 
-First, run the development server:
+**Antes de publicar, revisa [PENDIENTES.md](PENDIENTES.md).**
+
+## Abrir la página en tu computadora
+
+Necesitas [Node.js 24](https://nodejs.org) o superior.
+
+1. Descomprime el zip en una carpeta nueva. No lo copies encima del proyecto anterior: la estructura cambió y se mezclarían las dos versiones.
+2. Abre una terminal dentro de esa carpeta.
+3. Si no tienes pnpm, instálalo:
+
+   ```bash
+   npm install -g pnpm
+   ```
+
+4. Instala lo necesario y arranca la página:
+
+   ```bash
+   pnpm install
+   pnpm dev
+   ```
+
+5. Abre <http://localhost:3000>. Los cambios se ven al guardar cada archivo.
+
+Para detenerla, presiona `Ctrl + C` en la terminal.
+
+## Dónde se cambia cada cosa
+
+| Qué | Archivo |
+| --- | --- |
+| Textos, años, cifras, casos, habilidades y enlaces | `lib/content.ts` |
+| Diagramas de cada caso | `lib/diagrams.ts` |
+| Orden de los perfiles y las secciones | `lib/chapters.ts` y `app/[lang]/page.tsx` |
+| Colores y animaciones | `app/globals.css` |
+| Foto e imágenes de proyectos | `public/` |
+
+Cada texto lleva los dos idiomas juntos, primero español y luego inglés: `t("Hola", "Hello")`. Cambia siempre ambos.
+
+## Comprobar y publicar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm exec tsc --noEmit
+pnpm lint
+pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`pnpm build` se detiene mientras queden datos de ejemplo o casos por confirmar, y muestra cuáles son. Es intencional: evita publicar información sin verificar.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Para probar la compilación antes de resolverlos:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# PowerShell
+$env:ALLOW_SAMPLE_CONTENT="1"; pnpm build; Remove-Item Env:ALLOW_SAMPLE_CONTENT
 
-## Learn More
+# macOS o Linux
+ALLOW_SAMPLE_CONTENT=1 pnpm build
+```
 
-To learn more about Next.js, take a look at the following resources:
+No configures esa variable en Vercel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Para llevarlo al repositorio actual, crea una rama nueva, elimina en ella las carpetas `app`, `lib` y `types` anteriores y copia el contenido de este proyecto. Así la versión actual queda guardada.
