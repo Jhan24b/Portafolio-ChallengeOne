@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Red_Hat_Display, Red_Hat_Text, Shantell_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
-import { LANGS, type Lang, PROFILE, pendingSamples } from "@/lib/content";
+import { LANGS, type Lang, PROFILE } from "@/lib/content";
 import "../globals.css";
 
 const heading = Red_Hat_Display({ subsets: ["latin"], variable: "--font-heading" });
@@ -23,8 +23,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLang(lang)) return {};
   const title = `${PROFILE.name} | ${PROFILE.role[lang]}`;
   const description = PROFILE.intro[lang];
-  const isPreview = pendingSamples().length > 0;
-
   return {
     metadataBase: new URL("https://jhandev.vercel.app"),
     title,
@@ -33,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: { type: "website", locale: lang === "es" ? "es_PE" : "en_US", url: `/${lang}`, title, description },
     twitter: { card: "summary_large_image" },
     icons: { icon: "/darkerLogo.png" },
-    robots: { index: !isPreview, follow: !isPreview },
+    robots: { index: true, follow: true },
   };
 }
 

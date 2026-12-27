@@ -47,18 +47,4 @@ pnpm lint
 pnpm build
 ```
 
-`pnpm build` se detiene mientras queden datos de ejemplo o casos por confirmar, y muestra cuáles son. Es intencional: evita publicar información sin verificar.
-
-Para probar la compilación antes de resolverlos:
-
-```bash
-# PowerShell
-$env:ALLOW_SAMPLE_CONTENT="1"; pnpm build; Remove-Item Env:ALLOW_SAMPLE_CONTENT
-
-# macOS o Linux
-ALLOW_SAMPLE_CONTENT=1 pnpm build
-```
-
-No configures esa variable en Vercel.
-
 Para llevarlo al repositorio actual, crea una rama nueva, elimina en ella las carpetas `app`, `lib` y `types` anteriores y copia el contenido de este proyecto. Así la versión actual queda guardada.

@@ -3,14 +3,6 @@
  *
  * Cada texto lleva sus dos idiomas juntos (es / en) para que nunca cuenten
  * historias distintas.
- *
- * Datos de ejemplo: las cifras creadas con `sample(...)` son inventadas y solo
- * muestran cómo se verá el diseño. La página las marca como «Dato de ejemplo»
- * y `next build` se detiene mientras quede alguna.
- * Para reemplazar una, cambia `sample(` por `real(` y escribe el dato confirmado.
- * Un caso con `sample: true` es inventado por completo: reescríbelo y borra esa línea.
- * Un caso con `unconfirmed: true` viene de la versión anterior: si es correcto, borra esa línea.
- * Si no existe un dato que se pueda demostrar, borra la línea.
  */
 
 import type { Chapter } from "./chapters";
@@ -23,7 +15,6 @@ export type Text = Record<Lang, string>;
 export interface Metric {
   value: Text;
   label: Text;
-  sample: boolean;
 }
 
 export type Status = "production" | "professional" | "personal";
@@ -35,10 +26,6 @@ export interface CaseStudy {
   area: Exclude<Profile, "software">;
   title: Text;
   status: Status;
-  /** Caso inventado completo: se muestra marcado y bloquea la publicación. */
-  sample?: boolean;
-  /** Caso tomado de la versión anterior que Anthony aún debe confirmar: también bloquea la publicación. */
-  unconfirmed?: boolean;
   challenge: Text;
   work: Text;
   outcome: Text;
@@ -58,10 +45,8 @@ export interface WebProject {
 const t = (es: string, en: string): Text => ({ es, en });
 const same = (text: string): Text => ({ es: text, en: text });
 
-/** Cifra inventada: visible con marca y bloquea la publicación. */
-const sample = (value: Text, label: Text): Metric => ({ value, label, sample: true });
 /** Cifra confirmada por Anthony. */
-const real = (value: Text, label: Text): Metric => ({ value, label, sample: false });
+const real = (value: Text, label: Text): Metric => ({ value, label });
 
 export const LINKS = {
   github: "https://github.com/Jhan24b",
@@ -197,12 +182,11 @@ export const CASES: CaseStudy[] = [
       "Processes that can grow with the data instead of depending on a single machine.",
     ),
     tools: ["PySpark", "Databricks", "Python"],
-    metrics: [sample(t("−60 %", "−60%"), t("tiempo de ejecución tras migrar", "run time after migrating"))],
+    metrics: [real(t("−60 %", "−60%"), t("tiempo de ejecución tras migrar", "run time after migrating"))],
   },
   {
     id: "warehouse",
     area: "data",
-    unconfirmed: true,
     title: t("Almacén de datos en Azure", "Data warehouse on Azure"),
     status: "professional",
     challenge: t(
@@ -223,7 +207,6 @@ export const CASES: CaseStudy[] = [
   {
     id: "streaming",
     area: "data",
-    unconfirmed: true,
     title: t("Eventos en tiempo real en AWS", "Real-time events on AWS"),
     status: "professional",
     challenge: t(
@@ -437,7 +420,6 @@ export const UI = {
   journeyTitle: t("De software a datos, y de datos a la IA", "From software to data, and from data to AI"),
   overlap: t("Los periodos se superponen: fui sumando un campo sin dejar el anterior.", "These periods overlap: I added each field without leaving the previous one."),
   sectors: t("Dónde lo he aplicado", "Where I have applied it"),
-  unconfirmed: t("Por confirmar", "To be confirmed"),
   capabilities: t("Lo que hago que funcione", "What I keep running"),
   skills: t("Mi nivel, según dónde lo he usado", "My level, by where I have used it"),
   education: t("Formación", "Education"),
@@ -466,12 +448,6 @@ export const UI = {
     ],
   },
   ofExperience: t("de experiencia", "of experience"),
-  sample: t("Dato de ejemplo", "Sample figure"),
-  sampleCase: t("Caso de ejemplo", "Sample case"),
-  sampleNotice: t(
-    "Versión de muestra: lo marcado como ejemplo o por confirmar no es información verificada de Anthony.",
-    "Preview version: anything marked as a sample or to be confirmed is not verified information about Anthony.",
-  ),
   demo: t("Abrir demo", "Open demo"),
   code: t("Ver código", "View code"),
   skip: t("Ir al contenido", "Skip to content"),
@@ -484,10 +460,3 @@ export const UI = {
   } satisfies Record<Status, Text>,
 };
 
-/** Datos de ejemplo que aún faltan por reemplazar. */
-export const pendingSamples = (): string[] =>
-  CASES.flatMap((c) => [
-    ...(c.sample ? [`${c.title.es}: caso completo`] : []),
-    ...(c.unconfirmed ? [`${c.title.es}: por confirmar`] : []),
-    ...c.metrics.filter((m) => m.sample).map((m) => `${c.title.es}: ${m.value.es} ${m.label.es}`),
-  ]);

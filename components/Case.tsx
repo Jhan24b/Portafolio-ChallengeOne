@@ -12,13 +12,7 @@ export default function Case({ data, lang }: { data: CaseStudy; lang: Lang }) {
     <article id={data.id} className="border-t border-line py-12 md:py-16">
       <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
         <h3 className="max-w-[24ch] text-2xl font-bold leading-tight md:text-4xl">{data.title[lang]}</h3>
-        {data.sample || data.unconfirmed ? (
-          <p className="shrink-0 self-start rounded bg-sample-bg px-3 py-1 font-medium text-sample-ink">
-            {(data.sample ? UI.sampleCase : UI.unconfirmed)[lang]}
-          </p>
-        ) : (
-          <p className="shrink-0 font-medium text-brand">{UI.status[data.status][lang]}</p>
-        )}
+        <p className="shrink-0 font-medium text-brand">{UI.status[data.status][lang]}</p>
       </div>
 
       <div className="mt-8">
@@ -40,11 +34,6 @@ export default function Case({ data, lang }: { data: CaseStudy; lang: Lang }) {
             <li key={m.label.en}>
               <span className="block font-display text-4xl font-bold tabular-nums">{m.value[lang]}</span>
               <span className="mt-1 block text-soft">{m.label[lang]}</span>
-              {m.sample && (
-                <span className="mt-2 inline-block rounded bg-sample-bg px-2 py-0.5 text-sm font-medium text-sample-ink">
-                  {UI.sample[lang]}
-                </span>
-              )}
             </li>
           ))}
         </ul>

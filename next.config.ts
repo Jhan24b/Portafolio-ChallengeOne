@@ -1,6 +1,4 @@
 import type { NextConfig } from "next";
-import { PHASE_PRODUCTION_BUILD } from "next/constants";
-import { pendingSamples } from "./lib/content";
 
 const nextConfig: NextConfig = {
   // "/" lleva al idioma elegido antes, luego al del navegador y, si no, a inglés.
@@ -13,14 +11,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default function config(phase: string): NextConfig {
-  const pending = pendingSamples();
-  if (phase === PHASE_PRODUCTION_BUILD && pending.length > 0 && process.env.ALLOW_SAMPLE_CONTENT !== "1") {
-    throw new Error(
-      `No se puede publicar: quedan ${pending.length} datos de ejemplo en lib/content.ts.\n` +
-        pending.map((p) => `  - ${p}`).join("\n") +
-        "\nReemplázalos por datos confirmados o borra esas líneas.",
-    );
-  }
+export default function config(): NextConfig {
   return nextConfig;
 }

@@ -27,7 +27,6 @@ import {
   UI,
   WEB_PROJECTS,
   YEARS,
-  pendingSamples,
 } from "@/lib/content";
 
 const wrap = "mx-auto w-full max-w-6xl px-5 md:px-8 lg:max-xl:pl-24";
@@ -156,10 +155,6 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       <a href="#inicio" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-bg focus:p-3">
         {UI.skip[lang]}
       </a>
-
-      {pendingSamples().length > 0 && (
-        <p className="bg-sample-bg px-5 py-2 text-center text-sm font-medium text-sample-ink">{UI.sampleNotice[lang]}</p>
-      )}
 
       <header className="z-20 md:sticky md:top-0 border-b border-line bg-bg">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-5 md:px-8">

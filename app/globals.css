@@ -15,8 +15,6 @@
   --azure: #0369a1;
   --off: #a3a9b5;
   --dot: #cfd4dd;
-  --sample-bg: #fff0c2;
-  --sample-ink: #6b4a00;
   color-scheme: light;
 }
 
@@ -34,8 +32,6 @@
   --azure: #38bdf8;
   --off: #5a5f67;
   --dot: #303336;
-  --sample-bg: #4a3a0c;
-  --sample-ink: #ffe19a;
   color-scheme: dark;
 }
 
@@ -47,8 +43,6 @@
   --color-line: var(--line);
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
-  --color-sample-bg: var(--sample-bg);
-  --color-sample-ink: var(--sample-ink);
   --color-flow: var(--flow);
   --color-off: var(--off);
   --font-hand: var(--font-notes), cursive;
